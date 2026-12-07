@@ -10,6 +10,7 @@ from typing import Sequence
 
 from core.target_manager import TargetManager
 from modules.username.sherlock import SherlockModule
+from modules.username.whatsmyname import WhatsMyNameModule
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -64,6 +65,28 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional path or executable name for Sherlock",
     )
+
+    collect_whatsmyname = subparsers.add_parser(
+        "collect-whatsmyname",
+        help="Collect public username profiles with WhatsMyName",
+    )
+    collect_whatsmyname.add_argument("--target", required=True)
+    collect_whatsmyname.add_argument("--authorized", action="store_true")
+    collect_whatsmyname.add_argument(
+        "--timeout",
+        type=int,
+        default=10,
+    )
+    collect_whatsmyname.add_argument(
+        "--max-sites",
+        type=int,
+        default=100,
+    )
+    collect_whatsmyname.add_argument(
+        "--output",
+        type=Path,
+        default=Path("output"),
+    )
     return parser
 
 
@@ -112,6 +135,27 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         raw_file = output_dir / "sherlock_raw.json"
         normalized_file = output_dir / "sherlock_normalized.json"
+        module.write_json(raw_file, raw)
+        module.write_json(normalized_file, normalized)
+
+        print(json.dumps(normalized, indent=2, ensure_ascii=False))
+        print(f"Raw output saved to: {raw_file}")
+        print(f"Normalized output saved to: {normalized_file}")
+        return 0
+
+    if args.command == "collect-whatsmyname":
+        if target.type != "username":
+            parser.error("collect-whatsmyname requires a username target")
+
+        module = WhatsMyNameModule(
+            timeout=args.timeout,
+            max_sites=args.max_sites,
+        )
+        raw = module.collect(target.normalized)
+        normalized = module.normalize(raw)
+
+        raw_file = output_dir / "whatsmyname_raw.json"
+        normalized_file = output_dir / "whatsmyname_normalized.json"
         module.write_json(raw_file, raw)
         module.write_json(normalized_file, normalized)
 

@@ -35,6 +35,12 @@ Collect public username profiles with Sherlock:
 python main.py collect-username --target analyst_123 --authorized
 ```
 
+Collect public username profiles with WhatsMyName:
+
+```powershell
+python main.py collect-whatsmyname --target analyst_123 --authorized
+```
+
 Run tests:
 
 ```powershell
