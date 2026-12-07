@@ -21,6 +21,14 @@ python main.py --help
 python main.py --version
 ```
 
+Create an authorized target record:
+
+```powershell
+python main.py investigate --target example.com --authorized
+python main.py investigate --target alice@example.com --authorized
+python main.py investigate --target analyst_123 --authorized
+```
+
 Run tests:
 
 ```powershell
