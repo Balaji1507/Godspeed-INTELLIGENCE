@@ -29,6 +29,12 @@ python main.py investigate --target alice@example.com --authorized
 python main.py investigate --target analyst_123 --authorized
 ```
 
+Collect public username profiles with Sherlock:
+
+```powershell
+python main.py collect-username --target analyst_123 --authorized
+```
+
 Run tests:
 
 ```powershell

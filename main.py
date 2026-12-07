@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Sequence
 
 from core.target_manager import TargetManager
+from modules.username.sherlock import SherlockModule
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -39,6 +40,29 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("output"),
         help="Investigation output directory",
+    )
+
+    collect_username = subparsers.add_parser(
+        "collect-username",
+        help="Collect public username profiles with Sherlock",
+    )
+    collect_username.add_argument("--target", required=True)
+    collect_username.add_argument("--authorized", action="store_true")
+    collect_username.add_argument(
+        "--timeout",
+        type=int,
+        default=30,
+        help="Sherlock timeout in seconds",
+    )
+    collect_username.add_argument(
+        "--output",
+        type=Path,
+        default=Path("output"),
+    )
+    collect_username.add_argument(
+        "--sherlock",
+        default=None,
+        help="Optional path or executable name for Sherlock",
     )
     return parser
 
@@ -74,6 +98,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         json.dumps(record, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+    if args.command == "collect-username":
+        if target.type != "username":
+            parser.error("collect-username requires a username target")
+
+        module = SherlockModule(
+            executable=args.sherlock,
+            timeout=args.timeout,
+        )
+        raw = module.collect(target.normalized)
+        normalized = module.normalize(raw)
+
+        raw_file = output_dir / "sherlock_raw.json"
+        normalized_file = output_dir / "sherlock_normalized.json"
+        module.write_json(raw_file, raw)
+        module.write_json(normalized_file, normalized)
+
+        print(json.dumps(normalized, indent=2, ensure_ascii=False))
+        print(f"Raw output saved to: {raw_file}")
+        print(f"Normalized output saved to: {normalized_file}")
+        return 0
 
     print(json.dumps(record, indent=2, ensure_ascii=False))
     print(f"Target record saved to: {target_file}")
