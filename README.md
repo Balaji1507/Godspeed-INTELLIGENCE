@@ -1,0 +1,28 @@
+# MASTER OSINT
+
+MASTER OSINT is a Python CLI project for collecting publicly available
+information using passive OSINT sources. It does not perform active scanning,
+vulnerability assessment, exploitation, or AI-based analysis.
+
+## Phase 1: Python Foundation
+
+Create and activate the virtual environment:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Check the CLI:
+
+```powershell
+python main.py --help
+python main.py --version
+```
+
+Run tests:
+
+```powershell
+python -m pytest
+```

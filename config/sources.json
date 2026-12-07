@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "name": "RDAP",
+      "url": "https://rdap.org/",
+      "passive": true
+    },
+    {
+      "name": "Certificate Transparency",
+      "url": "https://crt.sh/",
+      "passive": true
+    }
+  ]
+}
