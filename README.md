@@ -1,4 +1,46 @@
-# MASTER OSINT
+# Godspeed
+
+Godspeed is a cross-platform terminal CLI for authorized passive domain
+lookups. It uses Node.js, requires no Python or third-party packages, and
+collects public RDAP registration data and standard DNS records. It does not
+perform port scans, active service enumeration, or exploitation.
+
+## Install on Linux
+
+Install Node.js 20 or later, then clone the GitHub repository and install the
+CLI:
+
+```sh
+git clone https://github.com/<your-username>/<your-repository>.git
+cd <your-repository>
+npm install -g .
+godspeed --help
+```
+
+If you prefer not to install globally, run it directly:
+
+```sh
+node bin/godspeed.js investigate --target example.com --authorized
+```
+
+## Usage
+
+Run a passive domain lookup for a domain you are authorized to investigate:
+
+```sh
+godspeed investigate --target example.com --authorized
+```
+
+The CLI prints a JSON report to the terminal. It checks RDAP and A, AAAA, CNAME,
+MX, NS, SOA, and TXT DNS records. It does not scan or probe services.
+
+Run the test suite with `npm test`.
+
+## Legacy Python application
+
+The original MASTER OSINT collection and reporting application remains
+available in Python and has its own installation steps below. The Godspeed
+Node.js CLI above is a focused, Python-free passive domain lookup tool.
 
 MASTER OSINT is a Python CLI for collecting and organizing public passive OSINT
 information. It produces JSON and HTML reports, preserves raw evidence with
@@ -11,7 +53,7 @@ Permitted:
 - RDAP and public DNS records
 - Certificate Transparency subdomains
 - Public website headers and technology indicators
-- Public GitHub and organization data
+- Public GitHub and organization dataw
 - Public username profiles
 - Authorized document and image metadata
 - Wayback Machine archive records
@@ -33,11 +75,21 @@ Create and activate the virtual environment:
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
 ## CLI
 
-Check commands:
+After installation, run the CLI directly in your terminal:
+
+```powershell
+master-osinter --help
+master-osinter --version
+```
+
+The existing `master-osint` command and `python main.py` invocation are also
+supported. If PowerShell says the command is not recognized, add Python's
+Scripts directory to your `PATH` and reopen the terminal. Check commands:
 
 ```powershell
 python main.py --help

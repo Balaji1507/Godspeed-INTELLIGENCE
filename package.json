@@ -1,0 +1,19 @@
+{
+  "name": "godspeed-cli",
+  "version": "1.0.0",
+  "description": "Cross-platform CLI for authorized passive domain lookups",
+  "type": "module",
+  "files": [
+    "bin/godspeed.js",
+    "README.md"
+  ],
+  "bin": {
+    "godspeed": "./bin/godspeed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
