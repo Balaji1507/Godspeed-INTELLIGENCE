@@ -1,99 +1,148 @@
-# MASTER OSINT
+# Godspeed
 
-MASTER OSINT is a Python CLI for collecting and organizing public passive OSINT
-information. It produces JSON and HTML reports, preserves raw evidence with
-SHA256 hashes, and stores investigations in SQLite.
+Godspeed is a cross-platform terminal CLI for authorized, passive domain
+investigation. It collects public RDAP registration data and common DNS records
+and prints the result as JSON.
 
-## Scope
+Godspeed does not scan ports, brute-force directories, enumerate services,
+vulnerabilities, or exploit systems. Only use it with targets you own or are
+authorized to investigate.
 
-Permitted:
+## Features
 
-- RDAP and public DNS records
-- Certificate Transparency subdomains
-- Public website headers and technology indicators
-- Public GitHub and organization data
-- Public username profiles
-- Authorized document and image metadata
-- Wayback Machine archive records
-- Public IP/RDAP ownership data
+- Public RDAP domain registration data
+- A, AAAA, CNAME, MX, NS, SOA, and TXT DNS records
+- JSON output for terminal use and automation
+- Domain and authorization validation
+- Linux, macOS, and Windows support
+- No Python runtime or third-party Node.js dependencies
 
-Excluded:
+## Requirements
 
-- Port scanning or active service enumeration
-- Directory brute-forcing
-- Vulnerability scanning or exploitation
-- Private repository access or credential harvesting
-- AI/LLM interpretation or recommendations
+- Node.js 20 or later
+- npm
+- Internet access
 
 ## Installation
 
-Create and activate the virtual environment:
+### Linux
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+Clone the repository and install Godspeed globally:
+
+```bash
+git clone https://github.com/Balaji1507/Godspeed-INTELLIGENCE.git
+cd Godspeed-INTELLIGENCE
+npm install -g .
 ```
 
-## CLI
+Verify the installation:
 
-Check commands:
-
-```powershell
-python main.py --help
-python main.py --version
+```bash
+godspeed --help
+godspeed --version
 ```
 
-Create an authorized target record:
+If global npm permissions are unavailable, use a Node.js version manager or run
+Godspeed directly from the repository:
 
-```powershell
-python main.py investigate --target example.com --authorized
-python main.py investigate --target alice@example.com --authorized
-python main.py investigate --target analyst_123 --authorized
+```bash
+node bin/godspeed.js --help
 ```
 
-Run a passive domain investigation:
+### macOS
 
-```powershell
-python main.py investigate --target example.com --authorized --modules rdap,dns,crtsh,website
+```bash
+git clone https://github.com/Balaji1507/Godspeed-INTELLIGENCE.git
+cd Godspeed-INTELLIGENCE
+npm install -g .
 ```
 
-Run selected username sources:
+### Windows
+
+Run in PowerShell or Command Prompt:
 
 ```powershell
-python main.py collect-username --target analyst_123 --authorized
-python main.py collect-whatsmyname --target analyst_123 --authorized
+git clone https://github.com/Balaji1507/Godspeed-INTELLIGENCE.git
+cd Godspeed-INTELLIGENCE
+npm install -g .
 ```
 
-Inspect and retrieve saved investigations:
+## Usage
 
-```powershell
-python main.py list-investigations --database output\master_osint.db
-python main.py show-investigation --id INV-0001 --database output\master_osint.db
+### Passive domain lookup
+
+The `--authorized` option confirms that you are permitted to investigate the
+target:
+
+```bash
+godspeed investigate --target example.com --authorized
 ```
 
-## Report Outputs
+The command returns JSON containing:
 
-Each investigation can generate:
+- The normalized target domain
+- Collection timestamp
+- RDAP registrar, dates, nameservers, and status values
+- DNS record type and status
+- Source URL for RDAP data
 
-- JSON findings and evidence
-- HTML collection report
-- Optional PDF report through WeasyPrint
-- SQLite investigation, findings, and evidence records
-- Raw evidence files and SHA256 manifest
+Example output structure:
 
-Findings remain `unverified` unless independently confirmed. Evidence hashes
-verify file integrity only; they do not verify the truth of a finding.
-
-## Testing
-
-```powershell
-python -m pytest -q
-python -m compileall -q main.py core database modules reports
+```json
+{
+  "tool": "Godspeed",
+  "target": "example.com",
+  "authorized": true,
+  "scope": "passive public RDAP and DNS data",
+  "collected_at": "2026-12-10T00:00:00.000Z",
+  "rdap": {},
+  "dns": {}
+}
 ```
 
-Run tests:
+### Save JSON output
 
-```powershell
-python -m pytest
+```bash
+godspeed investigate --target example.com --authorized > example.json
+```
+
+### Run without global installation
+
+```bash
+node bin/godspeed.js investigate --target example.com --authorized
+```
+
+## Command Reference
+
+| Command | Description |
+| --- | --- |
+| `godspeed --help` | Display command help |
+| `godspeed --version` | Display the Godspeed version |
+| `godspeed investigate --target <domain> --authorized` | Collect passive RDAP and DNS data |
+
+## Scope and Limitations
+
+Godspeed only supports fully qualified domain names. It does not accept IP
+addresses, localhost names, or usernames. The RDAP and DNS services used by
+the tool are public third-party services, so availability and response fields
+can vary.
+
+Collected DNS and registration data should be treated as unverified until
+confirmed through an independent source.
+
+## Development
+
+Run the test suite from the repository root:
+
+```bash
+npm test
+```
+
+The CLI implementation is in [`bin/godspeed.js`](bin/godspeed.js). Package
+metadata is in [`package.json`](package.json).
+
+## Uninstall
+
+```bash
+npm uninstall -g godspeed-cli
 ```

@@ -20,6 +20,7 @@ dependencies = [
 
 [project.scripts]
 master-osint = "main:main"
+master-osinter = "main:main"
 
 [tool.setuptools]
 py-modules = ["main"]
